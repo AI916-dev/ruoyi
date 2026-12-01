@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.order.mapper.SmbmsBillMapper">
+    
+    <resultMap type="SmbmsBill" id="SmbmsBillResult">
+        <result property="id"    column="id"    />
+        <result property="billCode"    column="billCode"    />
+        <result property="productName"    column="productName"    />
+        <result property="productDesc"    column="productDesc"    />
+        <result property="productUnit"    column="productUnit"    />
+        <result property="productCount"    column="productCount"    />
+        <result property="totalPrice"    column="totalPrice"    />
+        <result property="isPayment"    column="isPayment"    />
+        <result property="createdBy"    column="createdBy"    />
+        <result property="creationDate"    column="creationDate"    />
+        <result property="modifyBy"    column="modifyBy"    />
+        <result property="modifyDate"    column="modifyDate"    />
+        <result property="providerId"    column="providerId"    />
+        <association property="provider" javaType="com.ruoyi.order.domain.BillProvider">
+            <id property="id" column="providerId"/>
+            <result property="proName" column="providerName"/>
+        </association>
+    </resultMap>
+
+    <sql id="selectSmbmsBillVo">
+        select b.id,
+               b.billCode,
+               b.productName,
+               b.productDesc,
+               b.productUnit,
+               b.productCount,
+               b.totalPrice,
+               b.isPayment,
+               b.createdBy,
+               b.creationDate,
+               b.modifyBy,
+               b.modifyDate,
+               b.providerId,
+               p.proName as providerName
+        from smbms_bill b
+                 left join smbms_provider p on b.providerId = p.id
+    </sql>
+
+    <select id="selectSmbmsBillList" parameterType="SmbmsBill" resultMap="SmbmsBillResult">
+        <include refid="selectSmbmsBillVo"/>
+        <where>  
+            <if test="billCode != null  and billCode != ''"> and billCode = #{billCode}</if>
+            <if test="productName != null  and productName != ''"> and productName like concat('%', #{productName}, '%')</if>
+            <if test="productDesc != null  and productDesc != ''"> and productDesc = #{productDesc}</if>
+            <if test="productUnit != null  and productUnit != ''"> and productUnit = #{productUnit}</if>
+            <if test="productCount != null "> and productCount = #{productCount}</if>
+            <if test="totalPrice != null "> and totalPrice = #{totalPrice}</if>
+            <if test="isPayment != null "> and isPayment = #{isPayment}</if>
+            <if test="createdBy != null "> and createdBy = #{createdBy}</if>
+            <if test="creationDate != null "> and creationDate = #{creationDate}</if>
+            <if test="modifyBy != null "> and modifyBy = #{modifyBy}</if>
+            <if test="modifyDate != null "> and modifyDate = #{modifyDate}</if>
+            <if test="providerId != null "> and providerId = #{providerId}</if>
+        </where>
+    </select>
+    
+    <select id="selectSmbmsBillById" parameterType="Long" resultMap="SmbmsBillResult">
+        <include refid="selectSmbmsBillVo"/>
+        where b.id = #{id}
+    </select>
+
+    <insert id="insertSmbmsBill" parameterType="SmbmsBill" useGeneratedKeys="true" keyProperty="id">
+        insert into smbms_bill
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billCode != null">billCode,</if>
+            <if test="productName != null">productName,</if>
+            <if test="productDesc != null">productDesc,</if>
+            <if test="productUnit != null">productUnit,</if>
+            <if test="productCount != null">productCount,</if>
+            <if test="totalPrice != null">totalPrice,</if>
+            <if test="isPayment != null">isPayment,</if>
+            <if test="createdBy != null">createdBy,</if>
+            <if test="creationDate != null">creationDate,</if>
+            <if test="modifyBy != null">modifyBy,</if>
+            <if test="modifyDate != null">modifyDate,</if>
+            <if test="providerId != null">providerId,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billCode != null">#{billCode},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="productDesc != null">#{productDesc},</if>
+            <if test="productUnit != null">#{productUnit},</if>
+            <if test="productCount != null">#{productCount},</if>
+            <if test="totalPrice != null">#{totalPrice},</if>
+            <if test="isPayment != null">#{isPayment},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifyBy != null">#{modifyBy},</if>
+            <if test="modifyDate != null">#{modifyDate},</if>
+            <if test="providerId != null">#{providerId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSmbmsBill" parameterType="SmbmsBill">
+        update smbms_bill
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billCode != null">billCode = #{billCode},</if>
+            <if test="productName != null">productName = #{productName},</if>
+            <if test="productDesc != null">productDesc = #{productDesc},</if>
+            <if test="productUnit != null">productUnit = #{productUnit},</if>
+            <if test="productCount != null">productCount = #{productCount},</if>
+            <if test="totalPrice != null">totalPrice = #{totalPrice},</if>
+            <if test="isPayment != null">isPayment = #{isPayment},</if>
+            <if test="createdBy != null">createdBy = #{createdBy},</if>
+            <if test="creationDate != null">creationDate = #{creationDate},</if>
+            <if test="modifyBy != null">modifyBy = #{modifyBy},</if>
+            <if test="modifyDate != null">modifyDate = #{modifyDate},</if>
+            <if test="providerId != null">providerId = #{providerId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSmbmsBillById" parameterType="Long">
+        delete from smbms_bill where id = #{id}
+    </delete>
+
+    <delete id="deleteSmbmsBillByIds" parameterType="String">
+        delete from smbms_bill where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
